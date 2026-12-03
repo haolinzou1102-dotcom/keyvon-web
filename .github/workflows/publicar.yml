@@ -1,0 +1,49 @@
+# Publica keyvon.es con GitHub Pages, subiendo SOLO las páginas de la web (lista cerrada en
+# herramientas/publicacion.mjs). Documentos internos, fuente/ y herramientas/ no se publican.
+#
+# Se ejecuta al subir cambios a `main` (lo que llega a main sale en directo) o a mano desde la pestaña Actions.
+# Requiere que en Settings → Pages → Source esté elegido «GitHub Actions».
+#
+# Seguridad:
+# - Cada pieza de GitHub va fijada a una versión exacta (el código de su commit), no a una etiqueta que pueda
+#   moverse. Al lado, en comentario, la versión que es.
+# - El permiso de acceso de GitHub no se guarda en la máquina que publica (persist-credentials: false).
+# - Antes de publicar se repite la comprobación de seguridad sobre todo el repositorio; si falla, no se publica.
+#   La comprobación nunca escribe el dato encontrado completo, así que el registro (público) no lo muestra.
+
+name: Publicar keyvon.es
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comprobar y reunir solo los ficheros de la web
+        run: node herramientas/publicacion.mjs _sitio
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _sitio
+      - id: despliegue
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

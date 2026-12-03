@@ -1,0 +1,3 @@
+#!/bin/sh
+# Comprobación de seguridad del mensaje de cada commit (herramientas/vigilancia.mjs).
+exec node herramientas/vigilancia.mjs --mensaje "$1"
