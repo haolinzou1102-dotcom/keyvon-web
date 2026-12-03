@@ -1,0 +1,19 @@
+# Material interno: nunca se sube
+keyvon-web-referencia/
+keyvon-web-referencia.zip
+
+# Notas internas: solo en este ordenador (copia en el repositorio privado de notas)
+CLAUDE.md
+CONTEXT.md
+NOTAS-LOCALES.md
+VIGILANCIA-LOCAL.txt
+.notas.git/
+
+# Sistema
+.DS_Store
+
+# Herramientas: dependencias y resultados locales
+herramientas/node_modules/
+herramientas/navegadores/
+herramientas/.npm-cache/
+herramientas/resultados/

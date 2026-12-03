@@ -1,84 +1,68 @@
 # keyvon-web
 
-Web mínima y pública de KEYVON, publicada con GitHub Pages en <https://keyvon.es>.
-Tiene solo dos páginas: la portada y la política de privacidad. No es la web comercial.
+Web pública de KEYVON, publicada con GitHub Pages en <https://keyvon.es>.
 
 | Página | Fichero | URL |
 | --- | --- | --- |
-| Portada | `index.html` | https://keyvon.es/ |
-| Política de privacidad | `privacidad/index.html` | https://keyvon.es/privacidad/ |
-| Estilos (compartidos) | `estilos.css` | |
+| Portada | `index.html` (generado) | https://keyvon.es/ |
+| Aviso legal | `aviso-legal/index.html` (generado cuando está completo) | https://keyvon.es/aviso-legal/ |
+| Política de privacidad | `privacidad/index.html` (escrito a mano, no se genera) | https://keyvon.es/privacidad/ |
 
-Este repositorio es **público** (GitHub Pages gratuito lo exige). No debe contener nunca secretos,
-datos de `keyvon-prototype` ni datos personales aparte de los que ya trae la política.
+Este repositorio es **público**. No contiene secretos ni datos personales aparte de los que la web publica a
+propósito, y una comprobación automática lo vigila (ver abajo).
+
+## Cómo está hecha
+
+- `fuente/contenido.mjs`: **el único sitio** con los textos de la web y los datos del ejemplo. Para cambiar un
+  texto, se cambia aquí y se ejecuta `node herramientas/generar.mjs`. Los ficheros generados no se editan a mano
+  (`node herramientas/generar.mjs --comprobar` falla si alguien lo hizo).
+- `fuente/plantillas/`: la estructura de cada página (sin textos).
+- `recursos/`: diseño (`css/web.css`, con colores, fuentes, espacios y radios en variables al principio),
+  el JavaScript de la historia, la fuente, las imágenes y los iconos.
+- `herramientas/`: generador, pruebas y mediciones. Sus dependencias y su navegador de pruebas se instalan solo
+  dentro de esa carpeta y no se suben.
 
 ## Reglas de la web
 
-- Estática: HTML y CSS escritos a mano. Sin frameworks, sin JavaScript, sin paso de compilación.
-- **Cero servicios de terceros**: ni Google Fonts, ni analítica, ni píxeles, ni iconos o scripts de CDN, ni cookies.
-  Se usan las fuentes del sistema. Por eso no hay banner de cookies y la política (que no menciona ninguno de
-  esos servicios) sigue siendo cierta. Si algún día se añade uno, hay que actualizar antes la política.
-- Accesible y legible en móvil. Las tablas de la política pasan a ser tarjetas en pantallas estrechas.
-- `CNAME` contiene `keyvon.es`: no borrarlo ni cambiarlo (GitHub Pages lo usa para el dominio propio).
-- `.nojekyll` desactiva el procesado Jekyll: se publica el HTML tal cual.
+- Estática: HTML, CSS y JavaScript sin frameworks. La página se lee entera aunque falle el JavaScript.
+- **Cero servicios de terceros**: ni Google Fonts, ni analítica, ni píxeles, ni scripts de CDN, ni cookies.
+  Si algún día se añade uno, hay que actualizar antes la política de privacidad.
+- Accesible y legible en móvil.
+- Créditos de fotos y fuentes: `CREDITOS.md`.
 
-## Política de privacidad: una sola verdad
+## Publicación
 
-Desde su publicación, **la fuente oficial de la política es `privacidad/index.html` de este repositorio**.
-El fichero `Traspasos/politica_privacidad_keyvon_v1.md` queda solo como histórico de la **v1** y no se toca más.
-La v1.1 (la primera publicada) añade a GitHub como proveedor de alojamiento: visitantes de keyvon.es en los apartados 3 y 4,
-fila de GitHub Pages en el 6 y «Anthropic y GitHub» en el 7. Por eso la web publicada ya no coincide palabra por palabra con el `.md`.
+Solo se publica una lista cerrada de ficheros (las páginas y sus recursos), definida en
+`herramientas/publicacion.mjs`. La publica el flujo `.github/workflows/publicar.yml` cada vez que cambia `main`
+(en Settings → Pages, Source = «GitHub Actions»). El resto del repositorio no se publica.
 
-Para cambiar la política:
+Para ver en local qué se publicaría: `node herramientas/publicacion.mjs <carpeta>`.
+
+## Comprobación de seguridad
+
+`herramientas/vigilancia.mjs` bloquea claves, tokens, datos personales, archivos internos y autores sin el correo
+anónimo de GitHub. Se ejecuta:
+
+1. antes de cada commit y con cada mensaje de commit;
+2. antes de cada subida a GitHub;
+3. en GitHub, antes de publicar.
+
+Los ganchos 1 y 2 se activan una vez en cada copia del repositorio:
+
+```
+git config core.hooksPath herramientas/ganchos
+```
+
+Necesita además una lista local, `VIGILANCIA-LOCAL.txt`, que no se sube; sin ella, bloquea.
+`node herramientas/prueba-vigilancia.mjs` comprueba que bloquea datos inventados y deja pasar lo correcto.
+
+## Política de privacidad
+
+La fuente oficial es `privacidad/index.html`. Para cambiarla:
 
 1. Edita **solo** `privacidad/index.html`.
 2. Actualiza la fecha de la línea «Última actualización» (al final del fichero).
-3. Haz un commit propio, solo con ese cambio, cuyo mensaje **empiece por `privacidad:`**
-   (por ejemplo: `privacidad: añadir proveedor X al apartado 6`).
+3. Haz un commit propio, solo con ese cambio, cuyo mensaje **empiece por `privacidad:`**.
 
-Anclas que no deben cambiar (otras plataformas enlazan a ellas):
-
-- `#eliminacion-de-datos`: instrucciones de eliminación de datos (apartado 9). Es la URL que pide Meta:
-  https://keyvon.es/privacidad/#eliminacion-de-datos
-- `#responsable`, `#que-es-keyvon`, `#datos-que-tratamos`, `#finalidades`, `#inteligencia-artificial`,
-  `#destinatarios`, `#transferencias`, `#conservacion`, `#derechos`, `#seguridad-menores-cambios`
-  (apartados 1 a 10).
-
-## Dominio y DNS (GoDaddy)
-
-Los registros DNS se ponen a mano en GoDaddy (ver la lista exacta entregada aparte). Valores según la
-[documentación de GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site):
-
-- `@` → 4 registros A: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- `www` → CNAME a `haolinzou1102-dotcom.github.io` (sin el nombre del repositorio)
-- Un registro TXT de verificación del dominio (`_github-pages-challenge-haolinzou1102-dotcom`), ver abajo.
-- Los registros AAAA (IPv6) son opcionales y se dejan fuera por ahora.
-- Hay que borrar antes los dos A de aparcamiento de GoDaddy (`13.248.243.5` y `76.223.105.230`).
-
-No tocar los registros de correo (MX, TXT de Microsoft 365) de keyvon.es.
-
-### Verificación del dominio
-
-Además de añadir `keyvon.es` en Settings → Pages del repositorio, el dominio está verificado a nivel de cuenta
-(GitHub → Settings → Pages → Add a domain), para que nadie más pueda reclamarlo. Se comprueba con
-`dig +short TXT _github-pages-challenge-haolinzou1102-dotcom.keyvon.es` y en esa misma pantalla debe aparecer «Verified».
-Si se cambia de cuenta de GitHub, hay que repetir la verificación.
-
-### Comprobar el HTTPS
-
-GitHub emite el certificado solo cuando los DNS están bien puestos (puede tardar hasta 24 horas).
-
-1. En GitHub: repositorio → **Settings → Pages**. Mientras el certificado no está listo, el aviso dice que
-   está pendiente y la casilla **Enforce HTTPS** aparece desactivada. Cuando se pueda, márcala.
-2. Comprobar los DNS desde la terminal: `dig +short A keyvon.es` (deben salir las 4 IP de GitHub) y
-   `dig +short CNAME www.keyvon.es`.
-3. Comprobar el certificado: `curl -sI https://keyvon.es/ | head -1` debe responder `HTTP/2 200` sin error de
-   certificado, y `curl -sI http://keyvon.es/ | head -3` debe redirigir (301) a `https://`.
-4. Abrir https://keyvon.es/ y https://keyvon.es/privacidad/ en el navegador y comprobar que aparece el candado.
-
-## Pendiente (fuera de alcance de este encargo)
-
-- **Aviso legal**: la LSSI exige nombre, NIF, domicilio y correo. Falta decidir el domicilio.
-- **Web comercial de KEYVON**: proyecto aparte, con maquetas.
-- **Cambios en `keyvon-prototype`**: por ejemplo, el correo `contacto@keyvon.ai` de `geocodingService.js`
-  va a otro encargo.
+Su dirección y sus anclas no cambian nunca (otras plataformas enlazan a ellas), en especial
+`https://keyvon.es/privacidad/#eliminacion-de-datos`.
