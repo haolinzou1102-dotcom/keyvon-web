@@ -123,7 +123,7 @@ export const sitio = {
   // En móvil la cabecera dice solo «Acceso»; en ordenador y en el pie, «Acceso agencias».
   // `url`: la página de inicio de sesión de los usuarios de KEYVON. Mientras sea null, «Acceso» no
   // aparece ni en la cabecera ni en el pie.
-  acceso: { texto: 'Acceso', complemento: 'agencias', url: null },
+  acceso: { texto: 'Acceso', complemento: 'agencias', url: 'https://app.keyvon.es' },
   privacidad: { texto: 'Privacidad', url: '/privacidad/' },
   avisoLegal: { texto: 'Aviso legal', url: '/aviso-legal/' },
   navegacion: [
