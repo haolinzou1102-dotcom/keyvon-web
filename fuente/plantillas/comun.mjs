@@ -12,7 +12,7 @@ export const avisoLegalListo = () =>
   avisoLegal.titular.campos.every((c) => c.valor) && avisoLegal.apartados.every((ap) => ap.texto);
 
 export const mailtoDemo = () =>
-  `mailto:${sitio.correo}?subject=${encodeURIComponent(sitio.demo.asunto)}`;
+  `mailto:${sitio.demo.correo}?subject=${encodeURIComponent(sitio.demo.asunto)}`;
 
 // ---------------------------------------------------------------------------
 // Iconos (dibujos propios de la maqueta). Todos decorativos: aria-hidden.

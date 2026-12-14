@@ -115,8 +115,11 @@ export const sitio = {
     alto: 630,
     alt: `Portada de ${NOMBRE}: «${LEMA.join(' ')}», con una conversación de ejemplo por WhatsApp y la bandeja de la agencia.`,
   },
+  // Correo de contacto y soporte (pie de la página).
   correo: 'soporte@keyvon.es',
+  // «Pide una demo» escribe a su propio buzón; soporte@ se queda para soporte.
   demo: {
+    correo: 'demo@keyvon.es',
     texto: 'Pide una demo',
     asunto: 'Quiero una demo de KEYVON',
   },
